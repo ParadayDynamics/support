@@ -40,10 +40,13 @@ p { margin: 0; }
 ul { margin: 4px 0 0; padding-left: 20px; color: var(--text-2); }
 code { font-size: 13px; background: var(--chip); padding: 0 5px; border-radius: 4px; color: var(--primary); }
 
-.dl { display: flex; align-items: center; gap: 18px; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--border); }
+/* 버튼 = 상자 오른쪽 끝을 위아래로 꽉 채운 각진 블록 (목업 download_button 5, 2026-12-28 사용자 "5 ㄱ") */
+.dl { display: flex; align-items: stretch; gap: 18px; padding: 0 0 0 20px; background: var(--surface-2); border: 1px solid var(--border); }
+.dl .t { padding: 18px 0; }
 .dl .t b { display: block; }
 .dl .meta { font-size: 13px; color: var(--muted); }
-.btn { margin-left: auto; flex: none; height: 44px; padding: 0 22px; display: inline-flex; align-items: center; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.btn { margin-left: auto; flex: none; margin-top: -1px; margin-bottom: -1px; margin-right: -1px; padding: 0 30px; display: inline-flex; align-items: center; gap: 10px; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; }
+.btn svg { flex: none; }
 .btn:hover { background: #22397f; }
 .btn[hidden] { display: none; }
 .btn.soon { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
@@ -55,6 +58,7 @@ code { font-size: 13px; background: var(--chip); padding: 0 5px; border-radius: 
 @media (max-width: 640px) {
   .band .in { padding-top: 30px; padding-bottom: 28px; }
   h1 { font-size: 24px; }
-  .dl { flex-direction: column; align-items: stretch; }
-  .btn { margin-left: 0; justify-content: center; }
+  .dl { flex-direction: column; padding: 0; }
+  .dl .t { padding: 18px 20px 4px; }
+  .btn { margin: 0 -1px -1px; height: 52px; justify-content: center; }
 }
