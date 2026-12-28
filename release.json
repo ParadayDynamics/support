@@ -11,5 +11,6 @@
     ]
   },
   "available": true,
+  "setupName": "FARADAY-win-Setup.exe",
   "sha256": "babbdf1912ed0c011ad0dc13692eee1d1f87dc0abad825b2c6f62b74e25f025c"
 }

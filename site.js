@@ -5,6 +5,7 @@
   const $ = (id) => document.getElementById(id);
   const saved = localStorage.getItem('lang');
   let release = null;
+  const RELEASES = 'https://github.com/ParadayDynamics/support/releases/latest/download/';
 
   // 예전에 이 주소에 붙었던 MES 의 서비스 워커가 남은 브라우저 정리 (sw.js 도 같은 일을 한다)
   navigator.serviceWorker?.getRegistrations().then((rs) => rs.forEach((r) => r.unregister())).catch(() => {});
@@ -17,10 +18,13 @@
       $('soon').hidden = false;
       return;
     }
+    // 받기 링크 = 그 버전에 올린 설치 파일 이름 (0.1.0 = FARADAY-win-Setup.exe, 그 뒤 Yadaraf-win-Setup.exe)
+    const setup = release.setupName || 'Yadaraf-win-Setup.exe';
+    $('download').href = RELEASES + setup;
     const parts = [ko ? `버전 ${release.version}` : `Version ${release.version}`];
     if (release.published) parts.push(release.published);
     if (release.sizeMb) parts.push(`${release.sizeMb.toFixed(1)} MB`);
-    parts.push('FARADAY-win-Setup.exe');
+    parts.push(setup);
     $('meta').textContent = parts.join(' · ');
     const notes = release.notes[root.dataset.lang] || release.notes.en || release.notes.ko || [];
     $('changes').hidden = notes.length === 0;
