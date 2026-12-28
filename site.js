@@ -35,6 +35,8 @@
   function setLang(l) {
     root.dataset.lang = l;
     root.lang = l;
+    // 브라우저 탭 제목도 고른 언어로 (2026-12-28 사용자)
+    document.title = l === 'ko' ? 'FD Studio 다운로드 · Faraday Dynamics' : 'FD Studio Download · Faraday Dynamics';
     localStorage.setItem('lang', l);
     document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
     render();
