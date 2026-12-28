@@ -1,7 +1,15 @@
 {
   "version": "0.1.0",
-  "published": "",
-  "sizeMb": null,
-  "notes": {},
-  "available": false
+  "published": "2026-12-28",
+  "sizeMb": 259.3,
+  "notes": {
+    "en": [
+      "First release"
+    ],
+    "ko": [
+      "첫 배포"
+    ]
+  },
+  "available": true,
+  "sha256": "babbdf1912ed0c011ad0dc13692eee1d1f87dc0abad825b2c6f62b74e25f025c"
 }
