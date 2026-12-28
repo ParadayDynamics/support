@@ -18,8 +18,8 @@
       $('soon').hidden = false;
       return;
     }
-    // 받기 링크 = 그 버전에 올린 설치 파일 이름 (0.1.0 = FARADAY-win-Setup.exe, 그 뒤 Yadaraf-win-Setup.exe)
-    const setup = release.setupName || 'Yadaraf-win-Setup.exe';
+    // 받기 링크 = 그 버전에 올린 설치 파일 이름 (0.1.0 = FARADAY-win-Setup.exe, 그 뒤 FD-Studio-win-Setup.exe)
+    const setup = release.setupName || 'FD-Studio-win-Setup.exe';
     $('download').href = RELEASES + setup;
     const parts = [ko ? `버전 ${release.version}` : `Version ${release.version}`];
     if (release.published) parts.push(release.published);
