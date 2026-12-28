@@ -1,7 +1,7 @@
 {
   "version": "0.1.0",
   "published": "2026-12-28",
-  "sizeMb": 258.4,
+  "sizeMb": 260.6,
   "notes": {
     "en": [
       "First release"
@@ -12,5 +12,5 @@
   },
   "available": true,
   "setupName": "FD-Studio-win-Setup.exe",
-  "sha256": "f4716dfb182d144a1a2a3e182663f50cc30b9faa6259175847ed63f425fcea08"
+  "sha256": "feccfceee4d9a20d66f6fabd021d7fc9925faf19730a9aea9127832253e7f1ad"
 }
