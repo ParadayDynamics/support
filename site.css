@@ -19,7 +19,7 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.75 'No
 .mono, code { font-family: Consolas, 'Cascadia Mono', monospace; }
 
 .bar { background: var(--surface); border-bottom: 1px solid var(--border); }
-.bar .in { max-width: 760px; margin: 0 auto; height: 60px; padding: 0 20px; display: flex; align-items: center; }
+.bar .in { height: 60px; padding: 0 28px; /* 로고는 화면 왼쪽에서 28px 고정 (본문 폭과 상관없이, 2026-12-28 사용자) */ display: flex; align-items: center; }
 .logo { height: 30px; width: auto; display: block; }
 .langs { margin-left: auto; display: flex; align-items: center; gap: 4px; font-size: 13px; color: var(--muted); }
 .langs i { font-style: normal; color: var(--border); }
