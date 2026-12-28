@@ -15,7 +15,7 @@
 }
 * { box-sizing: border-box; }
 html[data-lang='ko'] [lang='en'], html[data-lang='en'] [lang='ko'] { display: none !important; }
-body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.75 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
+body { margin: 0; background: var(--surface); color: var(--text); font: 15px/1.75 'Noto Sans KR', 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif; }
 .mono, code { font-family: Consolas, 'Cascadia Mono', monospace; }
 
 .bar { background: var(--surface); border-bottom: 1px solid var(--border); }
@@ -26,9 +26,13 @@ body { margin: 0; background: var(--bg); color: var(--text); font: 15px/1.75 'No
 .langs button { border: 0; background: none; padding: 2px 4px; font: inherit; color: var(--muted); cursor: pointer; }
 .langs button[aria-pressed='true'] { color: var(--primary); font-weight: 700; }
 
-.sheet { max-width: 760px; margin: 32px auto 20px; background: var(--surface); border: 1px solid var(--border); border-radius: 12px; padding: 44px 48px; }
-h1 { font-size: 26px; line-height: 1.35; color: var(--primary); margin: 0 0 6px; }
-.lead { color: var(--sub); margin: 0 0 26px; }
+/* 남색 제목 띠 + 흰 본문, 모서리는 전부 각지게 (목업 page_frame B, 2026-12-28 사용자 "B 에서 각진 느낌") */
+.band { background: #1F2677; color: #fff; }
+.band .in, .body { max-width: 860px; margin: 0 auto; padding-left: 28px; padding-right: 28px; }
+.band .in { padding-top: 44px; padding-bottom: 40px; }
+.body { padding-top: 32px; padding-bottom: 40px; }
+h1 { font-size: 30px; line-height: 1.35; color: #fff; margin: 0 0 6px; }
+.lead { color: #c6cae6; margin: 0; }
 h2 { font-size: 16px; color: var(--primary); margin: 36px 0 6px; }
 h3 { font-size: 15px; margin: 14px 0 2px; }
 h3 small { color: var(--muted); font-weight: 400; font-size: 13px; margin-left: 8px; }
@@ -36,18 +40,19 @@ p { margin: 0; }
 ul { margin: 4px 0 0; padding-left: 20px; color: var(--text-2); }
 code { font-size: 13px; background: var(--chip); padding: 0 5px; border-radius: 4px; color: var(--primary); }
 
-.dl { display: flex; align-items: center; gap: 18px; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--border); border-radius: 8px; }
+.dl { display: flex; align-items: center; gap: 18px; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid #1F2677; }
 .dl .t b { display: block; }
 .dl .meta { font-size: 13px; color: var(--muted); }
-.btn { margin-left: auto; flex: none; height: 44px; padding: 0 22px; display: inline-flex; align-items: center; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; }
+.btn { margin-left: auto; flex: none; height: 44px; padding: 0 22px; display: inline-flex; align-items: center; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; }
 .btn:hover { background: #22397f; }
 .btn[hidden] { display: none; }
 .btn.soon { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
 
-.foot { max-width: 760px; margin: 0 auto 40px; padding: 0 20px; text-align: center; font-size: 12px; color: var(--muted); }
+.foot { max-width: 804px; width: calc(100% - 56px); margin: 0 auto; padding: 18px 0 40px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
 
 @media (max-width: 640px) {
-  .sheet { margin: 16px 12px; padding: 28px 22px; }
+  .band .in { padding-top: 30px; padding-bottom: 28px; }
+  h1 { font-size: 24px; }
   .dl { flex-direction: column; align-items: stretch; }
   .btn { margin-left: 0; justify-content: center; }
 }

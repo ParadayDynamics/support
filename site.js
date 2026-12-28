@@ -24,7 +24,6 @@
     const parts = [ko ? `버전 ${release.version}` : `Version ${release.version}`];
     if (release.published) parts.push(release.published);
     if (release.sizeMb) parts.push(`${release.sizeMb.toFixed(1)} MB`);
-    parts.push(setup);
     $('meta').textContent = parts.join(' · ');
     const notes = release.notes[root.dataset.lang] || release.notes.en || release.notes.ko || [];
     $('changes').hidden = notes.length === 0;
