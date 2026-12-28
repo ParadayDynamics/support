@@ -1,4 +1,4 @@
-// 다운로드 페이지 — 언어 고르기 + release.json(버전 · 날짜 · 크기 · SHA-256 · 바뀐 점) 채우기.
+// 다운로드 페이지 — 언어 고르기 + release.json(버전 · 날짜 · 크기 · 바뀐 점) 채우기. SHA-256 은 release.json 에만 (화면엔 안 보임, 2026-12-28 사용자)
 // 빌드: python -m can_ctl.tools.support_site build
 (() => {
   const root = document.documentElement;
@@ -22,10 +22,6 @@
     if (release.sizeMb) parts.push(`${release.sizeMb.toFixed(1)} MB`);
     parts.push('FARADAY-win-Setup.exe');
     $('meta').textContent = parts.join(' · ');
-    if (release.sha256) {
-      $('hash').hidden = false;
-      $('hash').textContent = `SHA-256 ${release.sha256}`;
-    }
     const notes = release.notes[root.dataset.lang] || release.notes.en || release.notes.ko || [];
     $('changes').hidden = notes.length === 0;
     $('chVer').innerHTML = '';

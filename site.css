@@ -43,7 +43,6 @@ code { font-size: 13px; background: var(--chip); padding: 0 5px; border-radius: 
 .btn:hover { background: #22397f; }
 .btn[hidden] { display: none; }
 .btn.soon { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
-.hash { margin: 8px 2px 0; font-size: 12px; color: var(--faint); word-break: break-all; }
 
 .foot { max-width: 760px; margin: 0 auto 40px; padding: 0 20px; text-align: center; font-size: 12px; color: var(--muted); }
 
