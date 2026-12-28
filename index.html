@@ -1,119 +1,59 @@
 <!doctype html>
-<!-- 고객용 지원 페이지 — 원본은 CAN/support/site, 공개는 github.com/ParadayDynamics/support (support/README.md).
-     한 페이지에 한글 · 영문 둘 다 (lang 속성), 위 KO/EN 으로 고름. 버전 · 바뀐 점은 release.json (빌드 때 서명된 latest.json 에서) -->
+<!-- 고객용 다운로드 페이지 — 원본 CAN/support/site, 공개 github.com/ParadayDynamics/support → Vercel → support.faraday-dynamics.com (support/README.md).
+     모양: 목업 docs/mockups/support_site/support_designs.html 3B (2026-12-28 사용자 "밝은 거로") — MES · cert 와 같은 밝은 회청 바탕 · 흰 판 · 남색 버튼.
+     한글 · 영문 둘 다 (lang 속성), 위 KO | EN 으로 고름. 버전 · 날짜 · 크기 · 바뀐 점은 release.json (빌드 때 서명된 latest.json 에서) -->
 <html lang="ko" data-lang="ko">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FARADAY — Support</title>
-<link rel="stylesheet" href="tokens.css">
+<title>FARADAY 다운로드 · Faraday Dynamics</title>
+<link rel="icon" href="logo.png">
 <link rel="stylesheet" href="site.css">
 <script src="site.js" defer></script>
 </head>
 <body>
-<header class="top">
-  <a class="brand" href="#">
-    <svg width="26" height="26" viewBox="0 0 64 64" aria-hidden="true"><path d="M18 8h38l-5 10H31.5l-2.6 10h18.4l-5 10H26.4L21.4 56H8z"/></svg>
-    FARADAY DYNAMICS
-  </a>
-  <nav>
-    <a href="#install"><span lang="ko">설치 · 업데이트</span><span lang="en">Install · Update</span></a>
-    <a href="#faq"><span lang="ko">자주 묻는 것</span><span lang="en">FAQ</span></a>
-    <a href="#contact"><span lang="ko">문의</span><span lang="en">Contact</span></a>
-  </nav>
-  <div class="langs" role="group" aria-label="Language">
-    <button data-set-lang="ko">KO</button><button data-set-lang="en">EN</button>
+<header class="bar">
+  <div class="in">
+    <img src="logo.png" alt="Faraday Dynamics" class="logo">
+    <div class="langs" role="group" aria-label="Language"><button data-set-lang="ko">KO</button><i>|</i><button data-set-lang="en">EN</button></div>
   </div>
 </header>
 
-<main>
-  <section class="hero">
-    <div class="lines" aria-hidden="true"><i></i><i></i></div>
-    <p class="cap">CAN ACTUATOR CONTROL SOFTWARE</p>
-    <h1>FARADAY</h1>
-    <p class="lead">
-      <span lang="ko">액추에이터 제어 · 모니터링 · 기록 — PCAN-USB FD 로 CANopen(CiA 402) 드라이브를 다룹니다.</span>
-      <span lang="en">Control, monitor and log actuators — CANopen (CiA 402) drives over PCAN-USB FD.</span>
-    </p>
-    <div class="get">
-      <a class="btn" id="download" href="https://github.com/ParadayDynamics/support/releases/latest/download/FARADAY-win-Setup.exe">
-        <span lang="ko">Windows 용 받기</span><span lang="en">Download for Windows</span>
-      </a>
-      <!-- 아직 Release 가 없을 때 (release.json available=false) — 받기 버튼 대신 -->
-      <span class="btn soon" id="soon" hidden><span lang="ko">배포 준비 중</span><span lang="en">Coming soon</span></span>
-      <div class="meta mono">
-        <span id="ver">—</span> <span id="published"></span> <span id="size"></span><br>
-        <span lang="ko">Windows 10 · 11 (64 bit) · 관리자 권한 필요 없음</span>
-        <span lang="en">Windows 10 · 11 (64-bit) · no admin rights needed</span>
-      </div>
+<main class="sheet">
+  <h1><span lang="ko">FARADAY 다운로드</span><span lang="en">FARADAY Download</span></h1>
+  <p class="lead">
+    <span lang="ko">액추에이터 제어 소프트웨어. Windows 10, 11 (64비트)에서 동작하며 PCAN-USB FD 가 필요합니다.</span>
+    <span lang="en">Actuator control software for Windows 10 and 11 (64-bit). Requires a PCAN-USB FD interface.</span>
+  </p>
+
+  <div class="dl">
+    <div class="t">
+      <b><span lang="ko">Windows용 설치 파일</span><span lang="en">Windows installer</span></b>
+      <span class="meta" id="meta">FARADAY-win-Setup.exe</span>
     </div>
-  </section>
+    <a class="btn" id="download" href="https://github.com/ParadayDynamics/support/releases/latest/download/FARADAY-win-Setup.exe">
+      <span lang="ko">다운로드</span><span lang="en">Download</span>
+    </a>
+    <!-- 아직 배포한 버전이 없을 때 (release.json available=false) -->
+    <span class="btn soon" id="soon" hidden><span lang="ko">배포 준비 중</span><span lang="en">Coming soon</span></span>
+  </div>
+  <p class="hash mono" id="hash" hidden></p>
 
-  <section id="notes" class="card" hidden>
-    <h2><span lang="ko">바뀐 점</span><span lang="en">What's new</span> <em class="mono" id="notesVer"></em></h2>
-    <ul id="notesList"></ul>
-  </section>
+  <h2><span lang="ko">설치</span><span lang="en">Install</span></h2>
+  <p lang="ko">받은 파일을 실행하면 설치가 끝난 뒤 바로 프로그램이 열립니다. 이후 새 버전이 나오면 프로그램을 켤 때 알려 주며, 설정과 기록은 <code>%APPDATA%\FARADAY</code> 에 그대로 남습니다.</p>
+  <p lang="en">Run the downloaded file; the program opens when installation finishes. New versions are announced when you start the program, and settings and logs in <code>%APPDATA%\FARADAY</code> are kept.</p>
 
-  <section id="install">
-    <h2><span lang="ko">설치 · 업데이트</span><span lang="en">Install · Update</span></h2>
-    <ol class="steps">
-      <li class="card">
-        <b>01</b>
-        <h3><span lang="ko">처음 설치</span><span lang="en">First install</span></h3>
-        <p lang="ko">받은 <code>FARADAY-win-Setup.exe</code> 를 실행하면 설치 화면이 잠깐 뜨고, 끝나면 바로 켜집니다. 시작 메뉴 · 바탕화면에 바로 가기가 생겨요.</p>
-        <p lang="en">Run <code>FARADAY-win-Setup.exe</code>. A short install screen appears and the app opens when done. Start menu and desktop shortcuts are added.</p>
-      </li>
-      <li class="card">
-        <b>02</b>
-        <h3><span lang="ko">업데이트</span><span lang="en">Updates</span></h3>
-        <p lang="ko">앱을 켤 때 한 번만 새 버전을 확인합니다 (그 뒤로는 인터넷을 쓰지 않음). 새 버전이 있으면 위쪽에 알림이 뜨고, [지금 업데이트] → [다시 시작] 이면 끝. 운전 중에는 받아 두기만 하고 정지한 뒤 다시 시작합니다.</p>
-        <p lang="en">The app checks for a new version once at startup (no internet use after that). If there is one, a notice appears at the top — UPDATE NOW → RESTART. While a motor is running it only downloads; restart after stopping.</p>
-      </li>
-      <li class="card">
-        <b>03</b>
-        <h3><span lang="ko">설정 · 기록은 그대로</span><span lang="en">Settings and logs kept</span></h3>
-        <p lang="ko">설정 · 축 · 제어기 프로필 · 로그는 <code>%APPDATA%\FARADAY</code> 에 있어 업데이트해도 남습니다.</p>
-        <p lang="en">Settings, axes, controller profiles and logs live in <code>%APPDATA%\FARADAY</code> and survive updates.</p>
-      </li>
-    </ol>
-  </section>
-
-  <section class="card req">
-    <h2><span lang="ko">필요한 것</span><span lang="en">Requirements</span></h2>
-    <ul>
-      <li><span lang="ko">Windows 10 · 11 64 bit</span><span lang="en">Windows 10 · 11 64-bit</span></li>
-      <li><span lang="ko">PEAK PCAN-USB FD + PEAK 드라이버 (peak-system.com)</span><span lang="en">PEAK PCAN-USB FD + PEAK driver (peak-system.com)</span></li>
-      <li><span lang="ko">인터넷 — 켤 때 업데이트 확인에만 (없어도 사용 가능)</span><span lang="en">Internet — only for the update check at startup (works offline)</span></li>
-    </ul>
-  </section>
-
-  <section id="faq">
-    <h2><span lang="ko">자주 묻는 것</span><span lang="en">FAQ</span></h2>
-    <details class="card">
-      <summary><span lang="ko">업데이트 알림이 안 떠요</span><span lang="en">I never see the update notice</span></summary>
-      <p lang="ko">설정 › 테마 › 업데이트 의 "켤 때 새 버전 확인" 이 켜져 있는지, 회사 방화벽이 <code>github.com</code> 을 막지 않는지 확인해 주세요. 이 페이지에서 받아 덮어 설치해도 됩니다.</p>
-      <p lang="en">Check Settings › Theme › Update "check at startup", and that your firewall allows <code>github.com</code>. You can also download here and install over the old version.</p>
-    </details>
-    <details class="card">
-      <summary><span lang="ko">"업데이트 필요" 로 운전이 막혔어요</span><span lang="en">Driving is blocked: "update required"</span></summary>
-      <p lang="ko">문제가 확인된 버전이라 켜기 · 목표 · 쓰기를 막았습니다 (보기 · 정지는 됨). 위쪽 알림에서 업데이트하거나 이 페이지에서 받아 설치해 주세요.</p>
-      <p lang="en">This version has a known problem, so enable, targets and writes are blocked (viewing and stopping still work). Update from the notice or download here.</p>
-    </details>
-    <details class="card">
-      <summary><span lang="ko">문의할 때 무엇을 보내나요</span><span lang="en">What should I send with a question?</span></summary>
-      <p lang="ko">설정 화면 오른쪽 위의 버전 (예: <code>FARADAY 0.1.0</code>) 과 <code>%APPDATA%\FARADAY\logs\can_ctl.log</code> 를 같이 보내 주세요.</p>
-      <p lang="en">The version at the top right of Settings (e.g. <code>FARADAY 0.1.0</code>) and <code>%APPDATA%\FARADAY\logs\can_ctl.log</code>.</p>
-    </details>
-  </section>
-
-  <section id="contact" class="card">
-    <h2><span lang="ko">문의</span><span lang="en">Contact</span></h2>
-    <!-- TODO(사용자): 연락처 — 메일 · 전화 · 담당 -->
-    <p lang="ko">담당 영업 · 기술 지원 연락처로 문의해 주세요.</p>
-    <p lang="en">Please contact your sales or technical support representative.</p>
+  <section id="changes" hidden>
+    <h2><span lang="ko">변경 내역</span><span lang="en">Changes</span></h2>
+    <h3 id="chVer"></h3>
+    <ul id="chList"></ul>
   </section>
 </main>
 
-<footer class="mono">© FARADAY DYNAMICS</footer>
+<footer class="foot">
+  <!-- TODO(사용자): 연락처 -->
+  <span lang="ko">문의: 담당 영업 · 기술 지원</span><span lang="en">Contact your sales or technical support representative</span>
+  · © Faraday Dynamics
+</footer>
 </body>
 </html>
