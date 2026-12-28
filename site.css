@@ -40,10 +40,10 @@ p { margin: 0; }
 ul { margin: 4px 0 0; padding-left: 20px; color: var(--text-2); }
 code { font-size: 13px; background: var(--chip); padding: 0 5px; border-radius: 4px; color: var(--primary); }
 
-.dl { display: flex; align-items: center; gap: 18px; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--border); border-left: 3px solid #1F2677; }
+.dl { display: flex; align-items: center; gap: 18px; padding: 18px 20px; background: var(--surface-2); border: 1px solid var(--border); }
 .dl .t b { display: block; }
 .dl .meta { font-size: 13px; color: var(--muted); }
-.btn { margin-left: auto; flex: none; height: 44px; padding: 0 22px; display: inline-flex; align-items: center; background: var(--primary); color: #fff; text-decoration: none; font-weight: 700; }
+.btn { margin-left: auto; flex: none; height: 44px; padding: 0 22px; display: inline-flex; align-items: center; background: var(--primary); color: #fff; border-radius: 8px; text-decoration: none; font-weight: 700; }
 .btn:hover { background: #22397f; }
 .btn[hidden] { display: none; }
 .btn.soon { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
