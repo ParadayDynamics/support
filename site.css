@@ -52,8 +52,11 @@ code { font-size: 13px; background: var(--chip); padding: 0 5px; border-radius: 
 .btn.soon { background: transparent; color: var(--muted); border: 1px solid var(--border); font-weight: 500; }
 
 .foot { max-width: 804px; width: calc(100% - 56px); margin: 0 auto; padding: 18px 0 40px; border-top: 1px solid var(--border); font-size: 12px; color: var(--muted); }
-.foot a { color: var(--sub); text-decoration: none; margin-left: 4px; }
-.foot a:hover { color: var(--primary); text-decoration: underline; }
+/* 이메일 = 누르면 복사 (2026-12-29 사용자) */
+.foot .copy { font: inherit; color: var(--sub); background: none; border: 0; padding: 0; margin-left: 4px; cursor: copy; }
+.foot .copy:hover, .foot .copy:focus-visible { color: var(--primary); text-decoration: underline; }
+.foot .copied { margin-left: 6px; color: var(--primary); opacity: 0; transition: opacity .2s; }
+.foot .copied.on { opacity: 1; }
 
 @media (max-width: 640px) {
   .band .in { padding-top: 30px; padding-bottom: 28px; }

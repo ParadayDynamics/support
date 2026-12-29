@@ -39,10 +39,26 @@
     document.title = l === 'ko' ? 'FD Studio 다운로드 · Faraday Dynamics' : 'FD Studio Download · Faraday Dynamics';
     localStorage.setItem('lang', l);
     document.querySelectorAll('[data-set-lang]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.setLang === l)));
+    $('email').title = l === 'ko' ? '눌러서 복사' : 'Click to copy';
     render();
   }
 
   document.querySelectorAll('[data-set-lang]').forEach((b) => b.addEventListener('click', () => setLang(b.dataset.setLang)));
+
+  // 이메일 누르면 복사 + 잠깐 "복사됨" (2026-12-29 사용자 — 메일 앱 열지 말고 복사)
+  let copiedTimer = 0;
+  $('email').addEventListener('click', async (e) => {
+    const text = e.currentTarget.dataset.copy;
+    try { await navigator.clipboard.writeText(text); } catch {
+      const t = Object.assign(document.createElement('textarea'), { value: text });
+      document.body.append(t); t.select(); document.execCommand('copy'); t.remove();
+    }
+    const ko = root.dataset.lang === 'ko';
+    $('copied').textContent = ko ? '복사됨' : 'Copied';
+    $('copied').classList.add('on');
+    clearTimeout(copiedTimer);
+    copiedTimer = setTimeout(() => $('copied').classList.remove('on'), 1600);
+  });
   setLang(saved === 'en' || saved === 'ko' ? saved : navigator.language.startsWith('ko') ? 'ko' : 'en');
 
   fetch('release.json', { cache: 'no-cache' })
